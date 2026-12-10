@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-232541-8FF2-FibonachosMaximumRestartsBelowFiveHundred",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Teblefer asks which positive starting heap below $500$ requires the most restarts. Show that the maximum is $5$, and that for every integer $n$ with $1\\le n<500$,\n$$R(n)=5 \\quad\\Longleftrightarrow\\quad n\\in\\{227,316,350,363,368,370,371,460,494\\}.$$",
+          "title": "Maximum number of Fibonachos restarts below 500",
+          "value": "The target makes the bounded optimization exact by giving the maximum and every starting heap attaining it. It counts a restart at an oversized move while the heap is still positive."
+        },
+        "zh": {
+          "statement": "Teblefer 问，在少于 $500$ 片的正整数起始堆中，哪些起始片数会使重启次数最多？证明最大重启次数为 $5$，且对每个满足 $1\\le n<500$ 的整数 $n$，\n$$R(n)=5 \\quad\\Longleftrightarrow\\quad n\\in\\{227,316,350,363,368,370,371,460,494\\}.$$",
+          "title": "不足五百片时 Fibonachos 的最大重启次数",
+          "value": "本题给出有限范围内的最大重启次数及达到该次数的全部起始堆。只有堆非空且下一项超过剩余片数时才计一次重启。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Teblefer"
+        ],
+        "locator": "First question in Teblefer’s Fibonachos post as quoted in the opening paragraph of the Comments section of Peter Kagey’s OEIS A382814. The entry’s Links section identifies the author.",
+        "path": "README.md",
+        "prior_credit": "Teblefer posed the bounded question. Peter Kagey records it and the game rule in OEIS A382814. Nathan Fox’s theorem on minimum heaps by round count gives the maximum restart count and its least attaining heap. Direct enumeration supplies the full set of attaining heaps.",
+        "revision": "8ee6ec16f018e9ca69133bd879f967fb881b90e5",
+        "sha256": "f2282de56031b7613dad9133ff01578c39a6c897b6e925d2ff62ee849a7ca133"
+      },
+      "state": "preparing",
+      "target_digest": "fcd46cedbd96a3573867ad126d79c56d1e2bdb53c222a39841c656a6df6bddeb"
+    }
+  }
 }
