@@ -11,7 +11,7 @@
   "schema": "mathesis.paper-targets.v1",
   "targets": {
     "proposition": {
-      "kind": "written-result",
+      "kind": "open-question",
       "reading": {
         "en": {
           "statement": "Teblefer asks which positive starting heap below $500$ requires the most restarts. Show that the maximum is $5$, and that for every integer $n$ with $1\\le n<500$,\n$$R(n)=5 \\quad\\Longleftrightarrow\\quad n\\in\\{227,316,350,363,368,370,371,460,494\\}.$$",
@@ -31,8 +31,8 @@
         "locator": "First question in Teblefer’s Fibonachos post as quoted in the opening paragraph of the Comments section of Peter Kagey’s OEIS A382814. The entry’s Links section identifies the author.",
         "path": "README.md",
         "prior_credit": "Teblefer posed the bounded question. Peter Kagey records it and the game rule in OEIS A382814. Nathan Fox’s theorem on minimum heaps by round count gives the maximum restart count and its least attaining heap. Direct enumeration supplies the full set of attaining heaps.",
-        "revision": "8ee6ec16f018e9ca69133bd879f967fb881b90e5",
-        "sha256": "f2282de56031b7613dad9133ff01578c39a6c897b6e925d2ff62ee849a7ca133"
+        "revision": "db103f0684f0789e1f55316e49e4df0cfc254fbd",
+        "sha256": "b23cbc4ae02e128431369b340cc34fdfe2bf53a6291847918446ba3d58d1ebc4"
       },
       "state": "preparing",
       "target_digest": "fcd46cedbd96a3573867ad126d79c56d1e2bdb53c222a39841c656a6df6bddeb"
