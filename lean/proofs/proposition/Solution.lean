@@ -1,7 +1,5 @@
 import Target
 
-set_option maxHeartbeats 2000000 in
-set_option maxRecDepth 1500 in
 theorem wishpool_solution : wishpool_target_prop := by
   unfold wishpool_target_prop
   intro count restarts maximizers
