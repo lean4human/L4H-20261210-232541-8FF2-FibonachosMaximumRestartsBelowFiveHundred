@@ -24,6 +24,30 @@
           "value": "本题给出有限范围内的最大重启次数及达到该次数的全部起始堆。只有堆非空且下一项超过剩余片数时才计一次重启。"
         }
       },
+      "review": {
+        "boundary_cases": "One chip is included and five hundred chips are excluded. A move that exactly fits empties the heap. The game checks for an empty heap before testing for an oversized move.",
+        "correspondence": {
+          "conclusion": "Every admissible heap needs at most five restarts. For each admissible heap, five restarts occur exactly at membership in the stated nine-element set.",
+          "correspondence": "The first Lean conjunct expresses the universal upper bound. The second uses the same quantifier and guards for both directions of the list characterization. Membership of two hundred twenty-seven makes the bound sharp.",
+          "definitions": "The Fibonacci sequence begins with zero at index zero and one at index one. Start play at index one, restart at index one when the scheduled move exceeds a positive remainder, and stop at an empty heap.",
+          "hypotheses": "The initial heap is a positive whole number of chips strictly below five hundred. The current player applies the same restart rule on each turn.",
+          "reviewer": "site-review-dysXnwt4gHdfN_tlXa1igrfaDLH0agxHr53_L4xNCzk",
+          "scope": "The proposition formalizes Teblefer’s bounded optimization question with its exact answer. The following question asks for a construction with many restarts. The two score conjectures appear in separate comments.",
+          "source_statement": "The first question quoted in OEIS A382814 asks which starting heap smaller than five hundred requires the most restarts. The frozen manuscript states the exact bounded answer."
+        },
+        "dependencies": "The target uses the standard Fibonacci sequence and local natural-number recursion. Fox’s stated round formula and the recorded finite enumeration provide the mathematical provenance of the answer.",
+        "domains": "Heap sizes, indices, remaining chips and counts are natural numbers. The positive lower bound makes these Lean inputs agree with the integers in the manuscript.",
+        "evidence": {
+          "audit_sha256": "ff5aeb76370871b8da8c92a29ca7ec83cf009dd607706978afbde60caa3d5a39",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9e1d93b16589ea63d1ff97b66ba0fb18ebdd30b06952f2eb10f9d7bda1be5496"
+        },
+        "nonvacuity": "Two hundred twenty-seven is positive, below five hundred and in the specified set. The right-to-left implication at this heap provides attainment once the proposition is proved.",
+        "preparer": "site-publication-db103f0684f0789e1f55316e49e4df0cfc254fbd",
+        "reviewer": "site-review-dysXnwt4gHdfN_tlXa1igrfaDLH0agxHr53_L4xNCzk",
+        "source_sha256": "b23cbc4ae02e128431369b340cc34fdfe2bf53a6291847918446ba3d58d1ebc4",
+        "target_digest": "fcd46cedbd96a3573867ad126d79c56d1e2bdb53c222a39841c656a6df6bddeb"
+      },
       "source": {
         "authors": [
           "Teblefer"
@@ -34,7 +58,7 @@
         "revision": "db103f0684f0789e1f55316e49e4df0cfc254fbd",
         "sha256": "b23cbc4ae02e128431369b340cc34fdfe2bf53a6291847918446ba3d58d1ebc4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fcd46cedbd96a3573867ad126d79c56d1e2bdb53c222a39841c656a6df6bddeb"
     }
   }
