@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The remaining heap is checked for zero before the comparison. Equality fits and ends play without a restart. The initial index one counts zero restarts.",
+      "clause": "restart-rule",
+      "conclusion": "The local function counts exactly the oversized moves that trigger a reset. Normal moves decrease the remaining heap and advance the index.",
+      "definitions": "The reset branch increments the count, removes the chip for Fibonacci index one on the current turn, and passes index two to the next turn.",
+      "dependencies": "Standard Fibonacci indexing agrees with the OEIS cross-reference. Player identity can be omitted from this count because the rule depends only on the remainder and index.",
+      "hypotheses": "An oversized move triggers a reset only when the heap is still positive. The index starts positive and remains positive under either transition.",
+      "nonvacuity": "Every live move removes at least one chip at a positive, reachable index. The starting heap therefore supplies enough recursion steps to reach completion.",
+      "quantifiers": "For every admissible starting heap, the recurrence starts with the heap size as fuel and with Fibonacci index one.",
+      "scope_and_credit": "Teblefer states the reset rule in the passage quoted by Kagey. The OEIS examples and Mathematica program specify the initial state, move update and stopping condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower endpoint one is included. The upper endpoint five hundred and all larger heaps are outside both conjuncts.",
+      "clause": "maximum-bound",
+      "conclusion": "The inequality bounds every eligible heap by five. Together with the characterization for a listed eligible heap it expresses an attained maximum.",
+      "definitions": "The count is taken for a complete game from index one. The initial run is one round and contributes zero restarts.",
+      "dependencies": "Fox’s stated formula places the six-round minimum at two hundred twenty-seven and the seven-round minimum at six hundred three. The recorded enumeration covers every admissible starting heap.",
+      "hypotheses": "The first guard excludes zero. The second guard is strict and covers precisely the positive initial heaps from one through four hundred ninety-nine.",
+      "nonvacuity": "Two hundred twenty-seven satisfies both interval guards and is listed in the second conjunct, whose reverse implication supplies five restarts.",
+      "quantifiers": "The first conjunct quantifies over every natural starting heap and applies both guards before bounding the restart count.",
+      "scope_and_credit": "The bounded optimization is Teblefer’s first question. Fox’s theorem statement supplies the round-count thresholds and identifies the least eligible attaining heap.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equivalence applies throughout the guarded interval, including its endpoints one and four hundred ninety-nine. Every displayed member lies inside that interval.",
+      "clause": "attaining-heaps",
+      "conclusion": "A restart count of five implies membership in the displayed set. In the reverse direction each member has a restart count equal to five.",
+      "definitions": "The set contains nine natural starting heap sizes. Both conjuncts use the same restart function.",
+      "dependencies": "The implementation handoff records a finite check over four hundred ninety-nine heaps using three matching evaluations. The nine five-restart heaps coincide with the manuscript and the Lean finite set.",
+      "hypotheses": "Each listed number is strictly positive and strictly below five hundred, so the domain admits every proposed maximizer.",
+      "nonvacuity": "All nine values are distinct and within range. Two hundred twenty-seven is the least displayed value and supplies an attainment witness.",
+      "quantifiers": "The second conjunct uses the same universal quantifier and both range guards for each direction of the equivalence.",
+      "scope_and_credit": "The full list is credited to the recorded finite enumeration. Fox’s stated result identifies its least member. The two Kagey conjectures specify the first player’s score.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9e1d93b16589ea63d1ff97b66ba0fb18ebdd30b06952f2eb10f9d7bda1be5496",
+  "repository": "lean4human/L4H-20261210-232541-8FF2-FibonachosMaximumRestartsBelowFiveHundred",
+  "reviewer_operation": "site-review-dysXnwt4gHdfN_tlXa1igrfaDLH0agxHr53_L4xNCzk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first question quoted in the opening comment of OEIS A382814 asks for the starting heaps below five hundred that need the most restarts. The frozen game rule and Lean recursion agree on initialization, oversized moves, normal moves and termination at zero. The two guarded conjuncts cover the upper bound and both directions of the exact list. The list includes an admissible heap, so the bound is attained. The subsequent construction question and Kagey’s two score conjectures have distinct source clauses.",
+  "source_digest": "b23cbc4ae02e128431369b340cc34fdfe2bf53a6291847918446ba3d58d1ebc4",
+  "target_id": "proposition"
+}
